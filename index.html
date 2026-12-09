@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Kuis IPAS Kelas 6 - Kerajaan Nanas</title>
+  <!-- Memuat Tailwind CSS untuk tata letak responsif dan utilitas modern -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Memuat Google Fonts: Fredoka untuk judul ceria & Plus Jakarta Sans untuk keterbacaan soal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            nanas: {
+              gold: '#FBBF24',
+              amber: '#F59E0B',
+              deep: '#D97706',
+              cream: '#FFFBEB',
+              leaf: '#16A34A',
+              leafDark: '#15803D',
+              leafSoft: '#DCFCE7',
+              royal: '#7C3AED',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Gaya dasar dan tema tropis Kerajaan Nanas */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(160deg, #fffbeb 0%, #fef3c7 45%, #ecfccb 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Pola berlian halus seperti kulit nanas keemasan */
+    .pineapple-grid {
+      background-image:
+        radial-gradient(circle at 20px 20px, rgba(245, 158, 11, 0.12) 2px, transparent 0),
+        radial-gradient(circle at 40px 40px, rgba(22, 163, 74, 0.08) 2px, transparent 0);
+      background-size: 40px 40px;
+    }
+
+    /* Animasi mengambang lembut untuk dekorasi kerajaan */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-shake {
+      animation: shakeGentle 0.32s ease-in-out;
+    }
+
+    /* Efek tombol 3D ceria khas game anak SD */
+    .btn-3d-gold {
+      background: linear-gradient(180deg, #FACC15 0%, #F59E0B 100%);
+      box-shadow: 0 5px 0 #B45309, 0 10px 18px rgba(180, 83, 9, 0.22);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .btn-3d-gold:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 0 #B45309, 0 12px 22px rgba(180, 83, 9, 0.28);
+    }
+    .btn-3d-gold:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #B45309, 0 4px 8px rgba(180, 83, 9, 0.2);
+    }
+
+    .btn-3d-green {
+      background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%);
+      box-shadow: 0 5px 0 #14532D, 0 10px 18px rgba(20, 83, 45, 0.22);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .btn-3d-green:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 0 #14532D, 0 12px 22px rgba(20, 83, 45, 0.28);
+    }
+    .btn-3d-green:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #14532D, 0 4px 8px rgba(20, 83, 45, 0.2);
+    }
+
+    /* Scrollbar rapi untuk daftar nomor soal */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #FEF3C7;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #F59E0B;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="pineapple-grid text-stone-800 antialiased selection:bg-amber-300 selection:text-stone-900">
+
+  <!-- Dekorasi latar belakang SVG Kerajaan Nanas -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <svg class="animate-float absolute -top-6 -left-6 w-28 h-28 sm:w-36 sm:h-36 opacity-25" viewBox="0 0 120 120">
+      <path d="M60 12 L46 38 L32 24 L42 50 L78 50 L88 24 L74 38 Z" fill="#16A34A"/>
+      <ellipse cx="60" cy="76" rx="28" ry="34" fill="#F59E0B"/>
+      <path d="M38 62 L82 90 M82 62 L38 90 M45 50 L75 102 M75 50 L45 102" stroke="#B45309" stroke-width="2.5" opacity="0.5"/>
+    </svg>
+    <svg class="animate-float absolute top-24 -right-8 w-32 h-32 sm:w-40 sm:h-40 opacity-20" style="animation-delay: 1.2s;" viewBox="0 0 120 120">
+      <polygon points="20,75 32,35 60,55 88,35 100,75" fill="#FACC15" stroke="#D97706" stroke-width="4"/>
+      <rect x="20" y="75" width="80" height="14" rx="5" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+      <circle cx="60" cy="66" r="6" fill="#16A34A"/>
+      <circle cx="36" cy="64" r="5" fill="#EF4444"/>
+      <circle cx="84" cy="64" r="5" fill="#3B82F6"/>
+    </svg>
+    <svg class="animate-float absolute bottom-6 left-6 w-24 h-24 sm:w-32 sm:h-32 opacity-20" style="animation-delay: 2.1s;" viewBox="0 0 120 120">
+      <path d="M60 15 C82 28, 92 52, 84 78 C78 96, 60 105, 60 105 C60 105, 42 96, 36 78 C28 52, 38 28, 60 15 Z" fill="#16A34A"/>
+      <path d="M60 22 L60 100" stroke="#DCFCE7" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Kontainer Utama Aplikasi -->
+  <div id="app" class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- Header Kerajaan Nanas -->
+    <header class="bg-white/95 backdrop-blur border-2 border-amber-300 rounded-3xl p-3.5 sm:p-5 shadow-lg shadow-amber-900/10 mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+        <!-- Logo & Nama Kerajaan Nanas -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-amber-600 p-1.5 shadow-md border-2 border-amber-700/20 flex-shrink-0">
+            <!-- SVG Maskot Penjaga Kerajaan Nanas -->
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <path d="M50 6 L38 25 L25 15 L34 33 L66 33 L75 15 L62 25 Z" fill="#15803D"/>
+              <rect x="24" y="32" width="52" height="58" rx="24" fill="#FACC15" stroke="#B45309" stroke-width="3"/>
+              <path d="M30 46 L70 76 M70 46 L30 76" stroke="#D97706" stroke-width="2" opacity="0.45"/>
+              <circle cx="40" cy="56" r="5" fill="#1C1917"/>
+              <circle cx="60" cy="56" r="5" fill="#1C1917"/>
+              <circle cx="38.5" cy="54.5" r="1.8" fill="#FFFFFF"/>
+              <circle cx="58.5" cy="54.5" r="1.8" fill="#FFFFFF"/>
+              <circle cx="33" cy="63" r="4" fill="#FB7185" opacity="0.65"/>
+              <circle cx="67" cy="63" r="4" fill="#FB7185" opacity="0.65"/>
+              <path d="M43 65 Q50 72 57 65" fill="none" stroke="#1C1917" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-1">
+              <span>👑 UJIAN IPAS KELAS 6 SD</span>
+              <span>•</span>
+              <span>60 SOAL LENGKAP</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-amber-950 leading-tight">
+              Kerajaan Nanas <span class="text-amber-600">IPAS</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-stone-600 font-medium">
+              Benteng Pengetahuan Tropis • 11 Topik Kisi-Kisi Ujian
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel Status Permainan (Poin, Pangkat, Streak, Audio, Beranda) -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 bg-amber-100/90 border border-amber-300 px-3 py-1.5 rounded-2xl" title="Permata Nanas">
+            <span class="text-lg" aria-hidden="true">🍍</span>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider font-bold text-amber-800">Permata</div>
+              <div id="hud-score" class="text-sm sm:text-base font-extrabold text-amber-950 leading-none">0</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 bg-emerald-100/90 border border-emerald-300 px-3 py-1.5 rounded-2xl" title="Runtun Jawaban Benar">
+            <span class="text-lg" aria-hidden="true">🔥</span>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider font-bold text-emerald-800">Runtun</div>
+              <div id="hud-streak" class="text-sm sm:text-base font-extrabold text-emerald-950 leading-none">0</div>
+            </div>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-2 bg-purple-100/90 border border-purple-300 px-3 py-1.5 rounded-2xl" title="Pangkat Kerajaan Nanas">
+            <span class="text-lg" aria-hidden="true">🛡️</span>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider font-bold text-purple-800">Pangkat</div>
+              <div id="hud-rank" class="text-xs font-extrabold text-purple-950 leading-tight">Pengawal Nanas Muda</div>
+            </div>
+          </div>
+
+          <!-- Tombol Suara -->
+          <button
+            id="btn-sound"
+            type="button"
+            onclick="toggleSound()"
+            class="p-2.5 sm:p-3 rounded-2xl bg-stone-100 hover:bg-amber-100 border border-stone-300 text-stone-700 font-bold transition active:scale-95"
+            aria-label="Aktifkan atau matikan suara"
+            title="Suara Efek Kerajaan"
+          >
+            <span id="sound-icon" class="text-base sm:text-lg">🔊</span>
+          </button>
+
+          <!-- Tombol Kembali ke Lobby -->
+          <button
+            id="btn-lobby"
+            type="button"
+            onclick="showLobby()"
+            class="px-3.5 py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs sm:text-sm font-bold transition active:scale-95"
+          >
+            🏰 Lobby
+          </button>
+        </div>
+      </div>
+
+      <!-- Baris Pangkat di layar HP kecil -->
+      <div class="mt-2.5 pt-2.5 border-t border-amber-100 flex sm:hidden items-center justify-between text-xs">
+        <span class="font-bold text-purple-900">🛡️ Pangkat: <span id="hud-rank-mobile">Pengawal Nanas Muda</span></span>
+        <span id="hud-progress-mini" class="font-bold text-amber-800">0/60 Terjawab</span>
+      </div>
+    </header>
+
+    <!-- Notifikasi Banner Non-Alert -->
+    <div id="toast-banner" class="hidden mb-4 px-4 py-3 rounded-2xl bg-amber-900 text-amber-50 text-sm font-semibold shadow-md flex items-center justify-between gap-3 animate-pop">
+      <span id="toast-message">Pesan kerajaan</span>
+      <button type="button" onclick="hideToast()" class="text-amber-200 hover:text-white font-bold px-2">✕</button>
+    </div>
+
+    <!-- ==================== TAMPILAN 1: LOBBY KERAJAAN NANAS ==================== -->
+    <section id="view-lobby" class="animate-pop space-y-6">
+      <!-- Hero Banner Kerajaan Nanas -->
+      <div class="bg-gradient-to-br from-amber-400 via-yellow-300 to-amber-500 border-2 border-amber-600/30 rounded-3xl p-5 sm:p-8 shadow-xl shadow-amber-900/15 text-stone-900 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-3">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white/90 text-amber-900 text-xs sm:text-sm font-extrabold shadow-sm">
+              🍍 SELAMAT DATANG DI KERAJAAN NANAS EMAS
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold text-amber-950 leading-snug">
+              Taklukkan 60 Soal Ujian IPAS & Raih Gelar Panglima Agung!
+            </h2>
+            <p class="text-sm sm:text-base text-amber-950/90 font-medium leading-relaxed max-w-2xl">
+              Setiap jawaban benar mengumpulkan <strong>Permata Nanas</strong>, menaikkan pangkat kerajaanmu, dan membuka penjelasan seru. Pilihan ganda (A, B, C, D) diacak otomatis agar melatih ketelitianmu!
+            </p>
+
+            <!-- Pengaturan Mode Bermain -->
+            <div class="pt-2 flex flex-wrap gap-3 items-center">
+              <label class="inline-flex items-center gap-2 bg-white/85 hover:bg-white px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold text-stone-800 cursor-pointer border border-amber-700/20 select-none">
+                <input id="opt-shuffle-questions" type="checkbox" checked class="w-4 h-4 accent-amber-600 rounded">
+                <span>Acak Urutan Soal</span>
+              </label>
+
+              <label class="inline-flex items-center gap-2 bg-white/85 hover:bg-white px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold text-stone-800 cursor-pointer border border-amber-700/20 select-none">
+                <input id="opt-shuffle-choices" type="checkbox" checked disabled class="w-4 h-4 accent-emerald-600 rounded">
+                <span>Acak Pilihan A–D (Aktif)</span>
+              </label>
+            </div>
+
+            <!-- Tombol Mulai Ujian Utama (60 Soal) -->
+            <div class="pt-3 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onclick="startQuiz('ALL')"
+                class="btn-3d-green text-white font-display font-bold text-base sm:text-lg px-6 sm:px-8 py-3.5 rounded-2xl flex items-center gap-2.5"
+              >
+                <span>⚔️</span>
+                <span>Mulai Ujian Penuh (60 Soal)</span>
+              </button>
+              <button
+                type="button"
+                onclick="scrollToTopics()"
+                class="bg-white/90 hover:bg-white text-amber-950 font-bold text-sm sm:text-base px-5 py-3.5 rounded-2xl border-2 border-amber-700/25 shadow transition active:scale-95"
+              >
+                📚 Pilih Topik Latihan
+              </button>
+            </div>
+          </div>
+
+          <!-- Ilustrasi Benteng & Penjaga Kerajaan Nanas -->
+          <div class="lg:col-span-4 flex justify-center">
+            <div class="w-52 h-52 sm:w-60 sm:h-60 bg-white/75 backdrop-blur rounded-3xl p-3 border-2 border-white shadow-inner flex items-center justify-center">
+              <svg viewBox="0 0 220 220" class="w-full h-full">
+                <!-- Langit & matahari -->
+                <circle cx="175" cy="45" r="22" fill="#FDE047" opacity="0.85"/>
+                <!-- Benteng Kerajaan Nanas -->
+                <rect x="42" y="105" width="136" height="82" rx="14" fill="#F59E0B" stroke="#92400E" stroke-width="4"/>
+                <!-- Atap kubah nanas tengah -->
+                <ellipse cx="110" cy="82" rx="34" ry="42" fill="#FACC15" stroke="#92400E" stroke-width="4"/>
+                <path d="M90 54 L130 110 M130 54 L90 110" stroke="#B45309" stroke-width="2.5" opacity="0.5"/>
+                <!-- Mahkota daun nanas di puncak -->
+                <path d="M110 10 L95 36 L78 24 L90 46 L130 46 L142 24 L125 36 Z" fill="#16A34A" stroke="#14532D" stroke-width="3"/>
+                <!-- Menara kiri & kanan -->
+                <rect x="28" y="92" width="32" height="95" rx="8" fill="#FBBF24" stroke="#92400E" stroke-width="3.5"/>
+                <rect x="160" y="92" width="32" height="95" rx="8" fill="#FBBF24" stroke="#92400E" stroke-width="3.5"/>
+                <!-- Gerbang istana -->
+                <path d="M92 187 L92 146 A18 18 0 0 1 128 146 L128 187 Z" fill="#78350F"/>
+                <!-- Rumput hijau -->
+                <path d="M12 187 Q55 176 110 186 Q165 176 208 187 L208 205 L12 205 Z" fill="#22C55E"/>
+                <!-- Karakter Nanas Kecil di depan -->
+                <circle cx="62" cy="172" r="14" fill="#FEF08A" stroke="#B45309" stroke-width="2.5"/>
+                <circle cx="58" cy="170" r="2" fill="#1C1917"/>
+                <circle cx="66" cy="170" r="2" fill="#1C1917"/>
+                <path d="M59 175 Q62 178 65 175" fill="none" stroke="#1C1917" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jenjang Pangkat Kerajaan Nanas -->
+      <div class="bg-white/95 border-2 border-amber-200 rounded-3xl p-4 sm:p-6 shadow-sm">
+        <h3 class="text-lg sm:text-xl font-bold text-amber-950 mb-3 flex items-center gap-2">
+          <span>🏅</span> Jenjang Pangkat di Kerajaan Nanas
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-xs font-extrabold text-amber-700">0 – 199 Permata</div>
+            <div class="font-bold text-stone-900 mt-0.5">🌱 Pengawal Nanas Muda</div>
+            <p class="text-xs text-stone-600 mt-1">Mulai menjaga gerbang tropis dengan semangat.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-lime-50 border border-lime-200">
+            <div class="text-xs font-extrabold text-lime-700">200 – 449 Permata</div>
+            <div class="font-bold text-stone-900 mt-0.5">🌿 Ksatria Daun Zamrud</div>
+            <p class="text-xs text-stone-600 mt-1">Menguasai benua, lempeng bumi, & fenomena alam.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
+            <div class="text-xs font-extrabold text-sky-700">450 – 699 Permata</div>
+            <div class="font-bold text-stone-900 mt-0.5">👑 Kesatria Mahkota Emas</div>
+            <p class="text-xs text-stone-600 mt-1">Ahli ASEAN, kerja sama negara, ekspor-impor, & budaya.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-200">
+            <div class="text-xs font-extrabold text-purple-700">700+ Permata</div>
+            <div class="font-bold text-stone-900 mt-0.5">🏆 Panglima Agung Nanas</div>
+            <p class="text-xs text-stone-600 mt-1">Penjaga ilmu dunia, landmark ikonik, & globalisasi IPTEK.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar 11 Topik Kisi-Kisi IPAS Kelas 6 -->
+      <div id="topics-section" class="bg-white/95 border-2 border-amber-200 rounded-3xl p-4 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-amber-950 flex items-center gap-2">
+              <span>📖</span> 11 Topik Kisi-Kisi IPAS Kelas 6 (Total 60 Soal)
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600">
+              Mainkan seluruh 60 soal sekaligus atau klik topik tertentu untuk latihan fokus.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="startQuiz('ALL')"
+            class="self-start sm:self-auto px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold transition"
+          >
+            ▶ Semua 60 Soal
+          </button>
+        </div>
+
+        <div id="topic-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Diisi otomatis via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAMPILAN 2: ARENA KUIS ==================== -->
+    <section id="view-quiz" class="hidden animate-pop">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Kolom Utama Soal (8 Kolom di Desktop) -->
+        <div class="lg:col-span-8 space-y-4">
+
+          <!-- Progress Bar & Info Soal -->
+          <div class="bg-white/95 border-2 border-amber-200 rounded-3xl p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span id="quiz-counter" class="text-sm sm:text-base font-extrabold text-amber-950">
+                Soal 1 dari 60
+              </span>
+              <span id="quiz-topic-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                Topik 1: 6 Benua di Dunia
+              </span>
+            </div>
+            <div class="w-full h-3.5 bg-amber-100 rounded-full overflow-hidden border border-amber-200">
+              <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-amber-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 1.66%;"></div>
+            </div>
+            <div class="mt-2 flex items-center justify-between text-xs text-stone-500 font-semibold">
+              <span id="quiz-answered-summary">Terjawab: 0 soal</span>
+              <span id="quiz-accuracy-summary">Ketepatan: 0%</span>
+            </div>
+          </div>
+
+          <!-- Kartu Pertanyaan -->
+          <div id="question-card" class="bg-white/95 border-2 border-amber-300 rounded-3xl p-5 sm:p-7 shadow-lg shadow-amber-900/10">
+
+            <!-- Ilustrasi SVG Opsional (Khusus Landmark Dunia & Visual Pendukung) -->
+            <div id="question-visual-box" class="hidden mb-5 p-4 rounded-2xl bg-gradient-to-br from-sky-50 via-amber-50 to-emerald-50 border border-amber-200 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <div id="question-svg-container" class="w-36 h-36 sm:w-44 sm:h-44 flex-shrink-0 flex items-center justify-center"></div>
+              <div id="question-visual-caption" class="text-center sm:text-left">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-[11px] font-extrabold mb-1">
+                  🏛️ PETUNJUK VISUAL KERAJAAN
+                </span>
+                <p class="text-xs sm:text-sm text-stone-700 font-medium">
+                  Perhatikan bentuk bangunan ikonik pada ilustrasi di samping, lalu temukan nama atau letaknya yang tepat!
+                </p>
+              </div>
+            </div>
+
+            <!-- Teks Pertanyaan -->
+            <div class="mb-5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700 mb-1.5">
+                Pertanyaan
+              </div>
+              <h2 id="question-text" class="text-lg sm:text-xl md:text-2xl font-bold text-stone-900 leading-snug">
+                Memuat soal...
+              </h2>
+            </div>
+
+            <!-- Pilihan Ganda (A, B, C, D) -->
+            <div id="choices-container" class="space-y-3">
+              <!-- Tombol pilihan A, B, C, D dirender oleh JS -->
+            </div>
+
+            <!-- Kotak Umpan Balik & Penjelasan Edukatif -->
+            <div id="feedback-box" class="hidden mt-5 p-4 sm:p-5 rounded-2xl border-2 animate-pop">
+              <div class="flex items-start gap-3">
+                <span id="feedback-icon" class="text-2xl flex-shrink-0">✅</span>
+                <div class="space-y-1">
+                  <div id="feedback-title" class="font-display font-bold text-base sm:text-lg"></div>
+                  <p id="feedback-explanation" class="text-xs sm:text-sm leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tombol Navigasi Bawah -->
+            <div class="mt-6 pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
+              <button
+                id="btn-prev"
+                type="button"
+                onclick="prevQuestion()"
+                class="px-4 sm:px-5 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 disabled:opacity-40 disabled:pointer-events-none text-stone-800 text-sm font-bold transition"
+              >
+                ← Sebelumnya
+              </button>
+
+              <div class="flex items-center gap-2.5">
+                <button
+                  id="btn-next"
+                  type="button"
+                  onclick="nextQuestion()"
+                  class="btn-3d-gold text-amber-950 font-bold text-sm sm:text-base px-5 sm:px-6 py-2.5 rounded-2xl"
+                >
+                  Soal Berikutnya →
+                </button>
+
+                <button
+                  id="btn-finish"
+                  type="button"
+                  onclick="finishQuiz(false)"
+                  class="btn-3d-green text-white font-bold text-sm sm:text-base px-5 sm:px-6 py-2.5 rounded-2xl"
+                >
+                  🏁 Selesai & Lihat Hasil
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Navigasi Nomor Soal (4 Kolom di Desktop) -->
+        <aside class="lg:col-span-4 bg-white/95 border-2 border-amber-200 rounded-3xl p-4 sm:p-5 shadow-sm lg:sticky lg:top-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-bold text-base sm:text-lg text-amber-950 flex items-center gap-2">
+              <span>🗺️</span> Peta Nomor Soal
+            </h3>
+            <span id="map-count-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+              60 Soal
+            </span>
+          </div>
+
+          <!-- Legenda Warna -->
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-stone-600 mb-3">
+            <span class="inline-flex items-center gap-1">
+              <span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Benar
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span> Salah
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span> Aktif
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-3 h-3 rounded-sm bg-stone-200 inline-block"></span> Belum
+            </span>
+          </div>
+
+          <!-- Grid Nomor Soal -->
+          <div id="question-map-grid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-1.5 max-h-72 overflow-y-auto custom-scroll pr-1">
+            <!-- Tombol nomor soal dibuat oleh JS -->
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-amber-100 text-xs text-stone-600 space-y-1.5">
+            <p class="font-bold text-amber-900">💡 Tips Penjaga Kerajaan Nanas:</p>
+            <p>• Setiap jawaban benar bernilai <strong>+15 Permata</strong> ditambah bonus runtun!</p>
+            <p>• Kamu bisa melompat ke nomor berapa saja lewat peta nomor di atas.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAMPILAN 3: HASIL AKHIR KERAJAAN NANAS ==================== -->
+    <section id="view-result" class="hidden animate-pop space-y-6">
+      <div class="bg-white/95 border-2 border-amber-300 rounded-3xl p-6 sm:p-8 shadow-xl text-center">
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-amber-100 border-2 border-amber-300 text-4xl mb-3 shadow-sm">
+          👑
+        </div>
+        <div id="result-rank-badge" class="inline-block px-4 py-1 rounded-full bg-purple-100 text-purple-900 text-xs sm:text-sm font-extrabold mb-2">
+          Gelar Kerajaan Nanas
+        </div>
+        <h2 id="result-heading" class="text-2xl sm:text-4xl font-bold text-amber-950">
+          Ujian IPAS Selesai!
+        </h2>
+        <p id="result-message" class="text-sm sm:text-base text-stone-600 max-w-2xl mx-auto mt-2">
+          Kerja bagus! Kamu telah menyelesaikan tantangan di Kerajaan Nanas.
+        </p>
+
+        <!-- Kartu Statistik Hasil -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 my-6">
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-xs font-bold text-amber-800">Total Permata</div>
+            <div id="res-score" class="text-2xl sm:text-3xl font-extrabold text-amber-950 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-bold text-emerald-800">Jawaban Benar</div>
+            <div id="res-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+            <div class="text-xs font-bold text-rose-800">Jawaban Salah</div>
+            <div id="res-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-700 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+            <div class="text-xs font-bold text-sky-800">Nilai Akhir</div>
+            <div id="res-percent" class="text-2xl sm:text-3xl font-extrabold text-sky-800 mt-1">0%</div>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Akhir -->
+        <div class="flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            onclick="restartCurrentSession()"
+            class="btn-3d-green text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl"
+          >
+            🔄 Main Lagi (Acak Ulang)
+          </button>
+          <button
+            type="button"
+            onclick="showLobby()"
+            class="btn-3d-gold text-amber-950 font-bold text-sm sm:text-base px-6 py-3 rounded-2xl"
+          >
+            🏰 Kembali ke Lobby
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan Jawaban Per Soal -->
+      <div class="bg-white/95 border-2 border-amber-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+        <h3 class="text-lg sm:text-xl font-bold text-amber-950 mb-4 flex items-center gap-2">
+          <span>📋</span> Evaluasi Rinci Jawabanmu
+        </h3>
+        <div id="result-review-list" class="space-y-3 max-h-[520px] overflow-y-auto custom-scroll pr-1">
+          <!-- Diisi oleh JS -->
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. DATA 11 TOPIK KISI-KISI IPAS KELAS 6
+       ========================================================================= */
+    const TOPICS = [
+      { id: 1, title: "6 Benua & Karakteristiknya", short: "6 Benua", icon: "🌍" },
+      { id: 2, title: "Lempeng Penopang Benua", short: "Lempeng Bumi", icon: "🌋" },
+      { id: 3, title: "Fenomena Alam Kutub Utara & Selatan", short: "Fenomena Kutub", icon: "❄️" },
+      { id: 4, title: "ASEAN, Lambang, Sejarah & Tokoh Pendiri", short: "ASEAN", icon: "🤝" },
+      { id: 5, title: "Bentuk Kerja Sama Antarnegara", short: "Kerja Sama", icon: "🌐" },
+      { id: 6, title: "Kegiatan Ekspor dan Impor", short: "Ekspor & Impor", icon: "🚢" },
+      { id: 7, title: "UNESCO, WHO, KTT & APEC", short: "Organisasi & KTT", icon: "🏛️" },
+      { id: 8, title: "Letak Geografis & Astronomis Indonesia", short: "Letak Indonesia", icon: "🧭" },
+      { id: 9, title: "Menjaga Kelestarian Budaya Indonesia", short: "Budaya Indonesia", icon: "🎭" },
+      { id: 10, title: "Menara & Gedung Ikonik Dunia", short: "Gedung Ikonik", icon: "🗼" },
+      { id: 11, title: "Globalisasi & Dampak di Bidang IPTEK", short: "Globalisasi IPTEK", icon: "📡" }
+    ];
+
+    /* =========================================================================
+       2. ILUSTRASI SVG LANDMARK IKONIK DUNIA (TOPIK 10)
+       ========================================================================= */
+    const LANDMARK_SVGS = {
+      eiffel: `
+        <svg viewBox="0 0 140 140" class="w-full h-full">
+          <rect x="0" y="122" width="140" height="18" rx="6" fill="#BBF7D0"/>
+          <path d="M70 14 L64 56 L53 96 L34 122 L52 122 L63 102 L77 102 L88 122 L106 122 L87 96 L76 56 Z" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="58" y1="68" x2="82" y2="68" stroke="#334155" stroke-width="3.5"/>
+          <line x1="48" y1="98" x2="92" y2="98" stroke="#334155" stroke-width="3.5"/>
+          <circle cx="70" cy="12" r="4" fill="#F59E0B"/>
+        </svg>`,
+      pisa: `
+        <svg viewBox="0 0 140 140" class="w-full h-full">
+          <rect x="0" y="122" width="140" height="18" rx="6" fill="#BBF7D0"/>
+          <g transform="translate(70,122) rotate(9) translate(-70,-122)">
+            <rect x="46" y="34" width="48" height="88" rx="4" fill="#F8FAFC" stroke="#64748B" stroke-width="3.5"/>
+            <line x1="46" y1="54" x2="94" y2="54" stroke="#94A3B8" stroke-width="2.5"/>
+            <line x1="46" y1="74" x2="94" y2="74" stroke="#94A3B8" stroke-width="2.5"/>
+            <line x1="46" y1="94" x2="94" y2="94" stroke="#94A3B8" stroke-width="2.5"/>
+            <rect x="52" y="24" width="36" height="10" rx="2" fill="#CBD5E1" stroke="#64748B" stroke-width="2.5"/>
+          </g>
+        </svg>`,
+      bigben: `
+        <svg viewBox="0 0 140 140" class="w-full h-full">
+          <rect x="0" y="122" width="140" height="18" rx="6" fill="#BBF7D0"/>
+          <rect x="52" y="42" width="36" height="80" fill="#E2E8F0" stroke="#475569" stroke-width="3"/>
+          <polygon points="50,42 70,12 90,42" fill="#D97706" stroke="#78350F" stroke-width="3"/>
+          <circle cx="70" cy="62" r="11" fill="#FEF08A" stroke="#334155" stroke-width="2.5"/>
+          <line x1="70" y1="62" x2="70" y2="56" stroke="#1E293B" stroke-width="2"/>
+          <line x1="70" y1="62" x2="75" y2="62" stroke="#1E293B" stroke-width="2"/>
+        </svg>`,
+      burj: `
+        <svg viewBox="0 0 140 140" class="w-full h-full">
+          <rect x="0" y="122" width="140" height="18" rx="6" fill="#FDE68A"/>
+          <line x1="70" y1="8" x2="70" y2="28" stroke="#0284C7" stroke-width="3"/>
+          <polygon points="62,28 78,28 76,56 64,56" fill="#BAE6FD" stroke="#0369A1" stroke-width="2.5"/>
+          <polygon points="56,56 76,56 74,88 54,88" fill="#7DD3FC" stroke="#0369A1" stroke-width="2.5"/>
+          <polygon points="46,88 74,88 72,122 44,122" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+        </svg>`,
+      petronas: `
+        <svg viewBox="0 0 140 140" class="w-full h-full">
+          <rect x="0" y="122" width="140" height="18" rx="6" fill="#BBF7D0"/>
+          <rect x="34" y="34" width="22" height="88" rx="10" fill="#CBD5E1" stroke="#475569" stroke-width="3"/>
+          <rect x="84" y="34" width="22" height="88" rx="10" fill="#CBD5E1" stroke="#475569" stroke-width="3"/>
+          <line x1="45" y1="14" x2="45" y2="34" stroke="#475569" stroke-width="2.5"/>
+          <line x1="95" y1="14" x2="95" y2="34" stroke="#475569" stroke-width="2.5"/>
+          <rect x="56" y="76" width="28" height="7" fill="#64748B"/>
+        </svg>`,
+      tajmahal: `
+        <svg viewBox="0 0 140 140" class="w-full h-full">
+          <rect x="0" y="122" width="140" height="18" rx="6" fill="#BBF7D0"/>
+          <rect x="34" y="68" width="72" height="54" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3"/>
+          <path d="M46 68 C46 42, 94 42, 94 68 Z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3"/>
+          <line x1="70" y1="30" x2="70" y2="48" stroke="#D97706" stroke-width="2.5"/>
+          <rect x="18" y="54" width="8" height="68" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+          <rect x="114" y="54" width="8" height="68" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+        </svg>`,
+      liberty: `
+        <svg viewBox="0 0 140 140" class="w-full h-full">
+          <rect x="0" y="122" width="140" height="18" rx="6" fill="#BAE6FD"/>
+          <rect x="44" y="94" width="52" height="28" fill="#94A3B8" stroke="#475569" stroke-width="2.5"/>
+          <path d="M56 94 L62 54 L78 54 L84 94 Z" fill="#6EE7B7" stroke="#047857" stroke-width="3"/>
+          <circle cx="70" cy="42" r="10" fill="#6EE7B7" stroke="#047857" stroke-width="2.5"/>
+          <path d="M78 56 L92 32" stroke="#047857" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="93" cy="26" r="6" fill="#FBBF24"/>
+        </svg>`,
+      colosseum: `
+        <svg viewBox="0 0 140 140" class="w-full h-full">
+          <rect x="0" y="122" width="140" height="18" rx="6" fill="#BBF7D0"/>
+          <ellipse cx="70" cy="78" rx="48" ry="38" fill="#FDE68A" stroke="#B45309" stroke-width="3.5"/>
+          <ellipse cx="70" cy="72" rx="34" ry="22" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+          <path d="M36 96 V84 A6 6 0 0 1 48 84 V96 M56 96 V84 A6 6 0 0 1 68 84 V96 M76 96 V84 A6 6 0 0 1 88 84 V96" fill="none" stroke="#92400E" stroke-width="2.5"/>
+        </svg>`,
+      sydney: `
+        <svg viewBox="0 0 140 140" class="w-full h-full">
+          <rect x="0" y="114" width="140" height="26" rx="6" fill="#7DD3FC"/>
+          <path d="M24 114 Q45 50 76 114 Z" fill="#FFFFFF" stroke="#475569" stroke-width="3"/>
+          <path d="M52 114 Q78 36 106 114 Z" fill="#F8FAFC" stroke="#475569" stroke-width="3"/>
+          <path d="M84 114 Q102 64 122 114 Z" fill="#FFFFFF" stroke="#475569" stroke-width="3"/>
+        </svg>`,
+      borobudur: `
+        <svg viewBox="0 0 140 140" class="w-full h-full">
+          <rect x="0" y="122" width="140" height="18" rx="6" fill="#BBF7D0"/>
+          <rect x="20" y="102" width="100" height="20" rx="4" fill="#D6D3D1" stroke="#57534E" stroke-width="2.5"/>
+          <rect x="32" y="84" width="76" height="18" rx="4" fill="#E7E5E4" stroke="#57534E" stroke-width="2.5"/>
+          <rect x="44" y="68" width="52" height="16" rx="4" fill="#D6D3D1" stroke="#57534E" stroke-width="2.5"/>
+          <circle cx="70" cy="42" r="14" fill="#A8A29E" stroke="#44403C" stroke-width="2.5"/>
+          <line x1="70" y1="16" x2="70" y2="28" stroke="#44403C" stroke-width="3"/>
+        </svg>`
+    };
+
+    /* =========================================================================
+       3. BANK 60 SOAL IPAS KELAS 6 (MERATA DI 11 TOPIK KISI-KISI)
+       ========================================================================= */
+    const QUESTIONS_BANK = [
+      // --- TOPIK 1: 6 BENUA & KARAKTERISTIKNYA (6 Soal) ---
+      {
+        id: 1,
+        topicId: 1,
+        question: "Benua terluas di dunia yang dijuluki sebagai 'Benua Kuning' karena mayoritas penduduk aslinya berkulit kuning adalah Benua ....",
+        answer: "Asia",
+        distractors: ["Afrika", "Eropa", "Amerika"],
+        explanation: "Benua Asia adalah benua terluas di dunia dan sering dijuluki Benua Kuning."
+      },
+      {
+        id: 2,
+        topicId: 1,
+        question: "Benua yang dijuluki 'Benua Hitam' karena mayoritas penduduk aslinya berkulit hitam serta memiliki Gurun Sahara adalah Benua ....",
+        answer: "Afrika",
+        distractors: ["Australia", "Antartika", "Eropa"],
+        explanation: "Benua Afrika dijuluki Benua Hitam dan memiliki gurun panas terluas di dunia, yaitu Gurun Sahara."
+      },
+      {
+        id: 3,
+        topicId: 1,
+        question: "Benua yang sering dijuluki 'Benua Biru' karena mayoritas penduduknya bermata biru dan banyak negara maju di dalamnya adalah Benua ....",
+        answer: "Eropa",
+        distractors: ["Asia", "Amerika", "Australia"],
+        explanation: "Benua Eropa kerap disebut Benua Biru, dan terpisahkan dari Benua Asia oleh Pegunungan Ural serta Laut Kaspia."
+      },
+      {
+        id: 4,
+        topicId: 1,
+        question: "Suku Indian merupakan penduduk asli di Benua ....",
+        answer: "Amerika",
+        distractors: ["Australia", "Afrika", "Asia"],
+        explanation: "Suku Indian adalah penduduk asli Benua Amerika, sedangkan Suku Aborigin adalah penduduk asli Australia."
+      },
+      {
+        id: 5,
+        topicId: 1,
+        question: "Benua terkecil di dunia yang juga merupakan satu negara serta memiliki penduduk asli Suku Aborigin adalah Benua ....",
+        answer: "Australia",
+        distractors: ["Antartika", "Eropa", "Afrika"],
+        explanation: "Australia adalah benua terkecil sekaligus satu negara yang dihuni penduduk asli Suku Aborigin."
+      },
+      {
+        id: 6,
+        topicId: 1,
+        question: "Benua yang terletak di kutub selatan, diselimuti es abadi, dan tidak berpenduduk tetap disebut Benua ....",
+        answer: "Antartika",
+        distractors: ["Asia", "Amerika", "Afrika"],
+        explanation: "Benua Antartika berada di sekitar Kutub Selatan, tertutup es tebal, dan hanya dihuni peneliti sementara."
+      },
+
+      // --- TOPIK 2: LEMPENG PENOPANG BENUA (5 Soal) ---
+      {
+        id: 7,
+        topicId: 2,
+        question: "Lempeng tektonik besar yang menopang sebagian besar wilayah Indonesia bagian barat dan Benua Asia adalah Lempeng ....",
+        answer: "Eurasia",
+        distractors: ["Pasifik", "Antartika", "Nazca"],
+        explanation: "Wilayah barat Indonesia berada di atas Lempeng Eurasia, sedangkan bagian timur berdekatan dengan Lempeng Indo-Australia dan Pasifik."
+      },
+      {
+        id: 8,
+        topicId: 2,
+        question: "Benua Australia dan Samudra Hindia bagian timur berada di atas Lempeng ....",
+        answer: "Indo-Australia",
+        distractors: ["Eurasia", "Amerika Utara", "Karibia"],
+        explanation: "Lempeng Indo-Australia menopang Benua Australia dan bertumbukan dengan Lempeng Eurasia di selatan Pulau Jawa dan Sumatra."
+      },
+      {
+        id: 9,
+        topicId: 2,
+        question: "Lempeng samudra terluas di dunia yang berada di sebelah timur Indonesia dan memicu banyak gempa di Cincin Api adalah Lempeng ....",
+        answer: "Pasifik",
+        distractors: ["Eurasia", "Afrika", "Arab"],
+        explanation: "Lempeng Pasifik adalah lempeng tektonik samudra terbesar yang aktif bergerak dan memicu aktivitas vulkanik serta gempa."
+      },
+      {
+        id: 10,
+        topicId: 2,
+        question: "Benua Afrika ditopang oleh Lempeng Afrika, sedangkan bagian barat Amerika Selatan berbatasan dengan Lempeng ....",
+        answer: "Nazca",
+        distractors: ["Filipina", "Eurasia", "Antartika"],
+        explanation: "Lempeng Nazca menunjam ke bawah Lempeng Amerika Selatan sehingga membentuk Pegunungan Andes."
+      },
+      {
+        id: 11,
+        topicId: 2,
+        question: "Lempeng tektonik yang menopang wilayah Amerika Serikat dan Kanada adalah Lempeng ....",
+        answer: "Amerika Utara",
+        distractors: ["Indo-Australia", "Pasifik", "Afrika"],
+        explanation: "Lempeng Amerika Utara menopang sebagian besar daratan Amerika Utara termasuk Kanada dan Amerika Serikat."
+      },
+
+      // --- TOPIK 3: FENOMENA ALAM KUTUB UTARA & SELATAN (5 Soal) ---
+      {
+        id: 12,
+        topicId: 3,
+        question: "Cahaya warna-warni indah yang menari di langit malam daerah kutub akibat interaksi partikel matahari dengan atmosfer disebut ....",
+        answer: "Aurora",
+        distractors: ["Pelangi senja", "Fata morgana", "Gerhana bulan"],
+        explanation: "Aurora disebut Aurora Borealis di Kutub Utara dan Aurora Australis di Kutub Selatan."
+      },
+      {
+        id: 13,
+        topicId: 3,
+        question: "Fenomena di kawasan kutub ketika matahari tetap bersinar selama 24 jam penuh pada musim panas disebut ....",
+        answer: "Midnight sun (matahari tengah malam)",
+        distractors: ["Polar night (malam kutub)", "Angin muson", "Musim kemarau panjang"],
+        explanation: "Saat kemiringan sumbu Bumi mengarah ke matahari di musim panas kutub, terjadi fenomena midnight sun."
+      },
+      {
+        id: 14,
+        topicId: 3,
+        question: "Sebaliknya, ketika wilayah kutub mengalami kegelapan selama lebih dari 24 jam pada musim dingin disebut ....",
+        answer: "Polar night (malam kutub)",
+        distractors: ["Midnight sun", "Ekuinoks", "Fajar menyingsing"],
+        explanation: "Polar night terjadi di daerah lingkar kutub pada musim dingin ketika matahari tidak terbit di atas cakrawala."
+      },
+      {
+        id: 15,
+        topicId: 3,
+        question: "Massa es raksasa yang terbentuk dari salju yang menumpuk dan memadat serta bergerak perlahan di daratan kutub disebut ....",
+        answer: "Gletser",
+        distractors: ["Delta sungai", "Kawah vulkanik", "Terumbu karang"],
+        explanation: "Gletser adalah sungai atau massa es tebal yang bergerak lambat di pegunungan tinggi dan kawasan kutub."
+      },
+      {
+        id: 16,
+        topicId: 3,
+        question: "Potongan es besar yang terlepas dari gletser atau lapisan es dan mengapung di laut kutub disebut ....",
+        answer: "Gunung es (iceberg)",
+        distractors: ["Batu apung", "Danau kawah", "Sabana es"],
+        explanation: "Gunung es mengapung di laut kutub, dan sebagian besar massanya justru berada di bawah permukaan air."
+      },
+
+      // --- TOPIK 4: ASEAN, LAMBANG, SEJARAH & TOKOH PENDIRI (6 Soal) ---
+      {
+        id: 17,
+        topicId: 4,
+        question: "ASEAN didirikan pada tanggal .... di kota ....",
+        answer: "8 Agustus 1967 di Bangkok, Thailand",
+        distractors: ["17 Agustus 1945 di Jakarta, Indonesia", "28 Oktober 1928 di Bandung, Indonesia", "10 November 1971 di Kuala Lumpur, Malaysia"],
+        explanation: "ASEAN berdiri melalui Deklarasi Bangkok pada 8 Agustus 1967 di Bangkok, Thailand."
+      },
+      {
+        id: 18,
+        topicId: 4,
+        question: "Lambang ASEAN bergambar sepuluh batang padi yang terikat melambangkan ....",
+        answer: "Cita-cita persatuan dan solidaritas seluruh negara anggota ASEAN",
+        distractors: ["Sepuluh pulau terluar di Asia Tenggara", "Sepuluh bahasa resmi PBB", "Sepuluh samudra di dunia"],
+        explanation: "Sepuluh batang padi terikat mencerminkan harapan persahabatan, kesetiakawanan, dan persatuan negara-negara ASEAN."
+      },
+      {
+        id: 19,
+        topicId: 4,
+        question: "Berikut ini yang merupakan 5 negara pendiri ASEAN adalah ....",
+        answer: "Indonesia, Malaysia, Singapura, Thailand, dan Filipina",
+        distractors: ["Indonesia, Brunei, Vietnam, Laos, dan Myanmar", "Malaysia, Singapura, Kamboja, Timor Leste, dan Thailand", "Indonesia, Filipina, Jepang, Korea Selatan, dan Vietnam"],
+        explanation: "Lima negara pendiri ASEAN adalah Indonesia, Malaysia, Singapura, Thailand, dan Filipina."
+      },
+      {
+        id: 20,
+        topicId: 4,
+        question: "Tokoh perwakilan Indonesia yang menandatangani berdirinya ASEAN adalah ....",
+        answer: "Adam Malik",
+        distractors: ["Tun Abdul Razak", "S. Rajaratnam", "Thanat Khoman"],
+        explanation: "Adam Malik mewakili Indonesia, Tun Abdul Razak (Malaysia), S. Rajaratnam (Singapura), Thanat Khoman (Thailand), dan Narciso Ramos (Filipina)."
+      },
+      {
+        id: 21,
+        topicId: 4,
+        question: "Pasangan tokoh pendiri ASEAN dan negara asalnya yang tepat di bawah ini adalah ....",
+        answer: "Narciso Ramos dari Filipina dan Thanat Khoman dari Thailand",
+        distractors: ["Adam Malik dari Singapura dan S. Rajaratnam dari Malaysia", "Tun Abdul Razak dari Filipina dan Adam Malik dari Thailand", "Thanat Khoman dari Indonesia dan Narciso Ramos dari Singapura"],
+        explanation: "Narciso Ramos berasal dari Filipina dan Thanat Khoman berasal dari Thailand."
+      },
+      {
+        id: 22,
+        topicId: 4,
+        question: "Negara anggota ASEAN yang dijuluki 'Negeri Gajah Putih' dan 'Negeri Seribu Pagoda' secara berurutan adalah ....",
+        answer: "Thailand dan Myanmar",
+        distractors: ["Singapura dan Brunei Darussalam", "Filipina dan Laos", "Vietnam dan Kamboja"],
+        explanation: "Thailand dijuluki Negeri Gajah Putih, sedangkan Myanmar dijuluki Negeri Seribu Pagoda (Singapura dijuluki Negeri Singa)."
+      },
+
+      // --- TOPIK 5: BENTUK KERJA SAMA ANTARNEGARA (5 Soal) ---
+      {
+        id: 23,
+        topicId: 5,
+        question: "Kerja sama yang dilakukan antara dua negara saja disebut kerja sama ....",
+        answer: "Bilateral",
+        distractors: ["Multilateral", "Regional", "Trilateral"],
+        explanation: "Kerja sama bilateral melibatkan dua negara, misalnya kerja sama perdagangan antara Indonesia dan Jepang."
+      },
+      {
+        id: 24,
+        topicId: 5,
+        question: "Kerja sama yang melibatkan tiga negara sekaligus disebut kerja sama ....",
+        answer: "Trilateral",
+        distractors: ["Bilateral", "Regional", "Nasional"],
+        explanation: "Kerja sama trilateral dilakukan oleh tiga negara, misalnya patroli keamanan maritim tiga negara di perairan sekitar."
+      },
+      {
+        id: 25,
+        topicId: 5,
+        question: "Kerja sama yang melibatkan banyak negara di dunia tanpa dibatasi satu kawasan tertentu disebut kerja sama ....",
+        answer: "Multilateral",
+        distractors: ["Bilateral", "Trilateral", "Lokal"],
+        explanation: "Kerja sama multilateral diikuti banyak negara, seperti keanggotaan negara-negara di PBB atau WHO."
+      },
+      {
+        id: 26,
+        topicId: 5,
+        question: "Kerja sama antarnegara yang berada dalam satu kawasan geografis tertentu, seperti ASEAN di Asia Tenggara, disebut kerja sama ....",
+        answer: "Regional",
+        distractors: ["Bilateral", "Trilateral", "Individual"],
+        explanation: "Kerja sama regional terjalin antarnegara dalam satu kawasan, contohnya ASEAN."
+      },
+      {
+        id: 27,
+        topicId: 5,
+        question: "Indonesia menandatangani kesepakatan pertukaran pelajar dengan Korea Selatan. Bentuk kerja sama ini termasuk ....",
+        answer: "Kerja sama bilateral",
+        distractors: ["Kerja sama regional ASEAN", "Kerja sama multilateral PBB", "Kerja sama trilateral tiga negara"],
+        explanation: "Karena hanya melibatkan dua negara (Indonesia dan Korea Selatan), kerja sama tersebut bersifat bilateral."
+      },
+
+      // --- TOPIK 6: KEGIATAN EKSPOR DAN IMPOR (5 Soal) ---
+      {
+        id: 28,
+        topicId: 6,
+        question: "Kegiatan mengirim atau menjual barang/jasa dari dalam negeri ke luar negeri disebut ....",
+        answer: "Ekspor",
+        distractors: ["Impor", "Konsumsi", "Distribusi lokal"],
+        explanation: "Ekspor adalah pengiriman barang atau jasa ke luar negeri, sedangkan pelakunya disebut eksportir."
+      },
+      {
+        id: 29,
+        topicId: 6,
+        question: "Kegiatan membeli atau mendatangkan barang/jasa dari luar negeri ke dalam negeri disebut ....",
+        answer: "Impor",
+        distractors: ["Ekspor", "Produksi", "Reboisasi"],
+        explanation: "Impor adalah pemasukan barang atau jasa dari luar negeri ke dalam negeri, dan pelakunya disebut importir."
+      },
+      {
+        id: 30,
+        topicId: 6,
+        question: "Indonesia mengirimkan kopi, minyak kelapa sawit (CPO), dan karet ke negara-negara Eropa. Kegiatan ini merupakan contoh ....",
+        answer: "Ekspor",
+        distractors: ["Impor", "Transmigrasi", "Urbanisasi"],
+        explanation: "Mengirimkan produk unggulan dari Indonesia ke luar negeri adalah kegiatan ekspor."
+      },
+      {
+        id: 31,
+        topicId: 6,
+        question: "Sebuah perusahaan di Indonesia mendatangkan mesin industri berteknologi tinggi dari Jerman karena belum diproduksi di dalam negeri. Kegiatan ini disebut ....",
+        answer: "Impor",
+        distractors: ["Ekspor", "Ekstradisi", "Sensus"],
+        explanation: "Mendatangkan barang dari luar negeri ke dalam negeri merupakan kegiatan impor."
+      },
+      {
+        id: 32,
+        topicId: 6,
+        question: "Salah satu manfaat penting kegiatan ekspor bagi negara Indonesia adalah ....",
+        answer: "Menambah devisa negara dan memperluas pasar produk dalam negeri",
+        distractors: ["Menghapus seluruh kebutuhan barang dalam negeri", "Menghentikan produksi petani dan perajin lokal", "Menutup pelabuhan dan bandar udara"],
+        explanation: "Ekspor mendatangkan devisa negara serta membuka peluang usaha dan lapangan kerja."
+      },
+
+      // --- TOPIK 7: UNESCO, WHO, KTT & APEC (5 Soal) ---
+      {
+        id: 33,
+        topicId: 7,
+        question: "UNESCO merupakan badan khusus PBB yang menangani bidang ....",
+        answer: "Pendidikan, ilmu pengetahuan, dan kebudayaan",
+        distractors: ["Kesehatan masyarakat dunia", "Penerbangan sipil internasional", "Keuangan dan perbankan"],
+        explanation: "UNESCO berperan memajukan kerja sama internasional di bidang pendidikan, keilmuan, dan kebudayaan (termasuk warisan budaya)."
+      },
+      {
+        id: 34,
+        topicId: 7,
+        question: "WHO adalah organisasi internasional di bawah PBB yang berfokus pada masalah ....",
+        answer: "Kesehatan dunia",
+        distractors: ["Perlindungan satwa laut", "Perdagangan bebas Asia-Pasifik", "Pembangunan jalan raya"],
+        explanation: "WHO (World Health Organization) mengoordinasikan upaya kesehatan global dan pencegahan wabah penyakit."
+      },
+      {
+        id: 35,
+        topicId: 7,
+        question: "Singkatan dari KTT dalam pertemuan tingkat tinggi antarnegara adalah ....",
+        answer: "Konferensi Tingkat Tinggi",
+        distractors: ["Komite Teknologi Terpadu", "Kantor Transportasi Tahunan", "Kesepakatan Tarif Terbatas"],
+        explanation: "KTT adalah singkatan dari Konferensi Tingkat Tinggi yang dihadiri kepala negara atau kepala pemerintahan."
+      },
+      {
+        id: 36,
+        topicId: 7,
+        question: "APEC merupakan forum kerja sama ekonomi bagi negara-negara di kawasan ....",
+        answer: "Asia-Pasifik",
+        distractors: ["Afrika Tengah", "Eropa Timur", "Amerika Tengah"],
+        explanation: "APEC (Asia-Pacific Economic Cooperation) bertujuan mendorong pertumbuhan ekonomi dan perdagangan di kawasan Asia-Pasifik."
+      },
+      {
+        id: 37,
+        topicId: 7,
+        question: "Penetapan Batik dan Candi Borobudur sebagai Warisan Budaya Dunia berkaitan dengan peran lembaga ....",
+        answer: "UNESCO",
+        distractors: ["WHO", "APEC", "FIFA"],
+        explanation: "UNESCO mencatat dan melestarikan warisan budaya serta alam dunia agar tetap terjaga."
+      },
+
+      // --- TOPIK 8: LETAK GEOGRAFIS & ASTRONOMIS INDONESIA (6 Soal) ---
+      {
+        id: 38,
+        topicId: 8,
+        question: "Secara astronomis, Indonesia terletak pada koordinat ....",
+        answer: "6° LU – 11° LS dan 95° BT – 141° BB",
+        distractors: ["23,5° LU – 23,5° LS dan 0° – 180°", "66,5° LU – 90° LU dan 10° BB – 40° BT", "15° LS – 45° LS dan 110° BT – 170° BT"],
+        explanation: "Letak astronomis Indonesia adalah 6° Lintang Utara – 11° Lintang Selatan dan 95° Bujur Timur – 141° Bujur Timur."
+      },
+      {
+        id: 39,
+        topicId: 8,
+        question: "Keuntungan letak astronomis Indonesia yang dilalui garis khatulistiwa (0°) adalah ....",
+        answer: "Beriklim tropis dengan sinar matahari sepanjang tahun dan dua musim (hujan & kemarau)",
+        distractors: ["Mengalami empat musim salju setiap tahun", "Mengalami malam kutub selama enam bulan", "Memiliki suhu di bawah titik beku sepanjang tahun"],
+        explanation: "Letak tropis membuat Indonesia hangat, kaya keanekaragaman hayati, serta memiliki musim hujan dan kemarau."
+      },
+      {
+        id: 40,
+        topicId: 8,
+        question: "Secara geografis, Indonesia terletak di antara dua benua dan dua samudra, yaitu ....",
+        answer: "Benua Asia dan Australia serta Samudra Hindia dan Pasifik",
+        distractors: ["Benua Eropa dan Afrika serta Samudra Atlantik dan Arktik", "Benua Amerika dan Asia serta Samudra Hindia dan Atlantik", "Benua Australia dan Antartika serta Samudra Pasifik dan Selatan"],
+        explanation: "Posisi silang Indonesia berada di antara Benua Asia dan Benua Australia, serta Samudra Hindia dan Samudra Pasifik."
+      },
+      {
+        id: 41,
+        topicId: 8,
+        question: "Salah satu keuntungan letak geografis Indonesia sebagai jalur perdagangan internasional adalah ....",
+        answer: "Menjadi persimpangan lalu lintas pelayaran dan perdagangan dunia yang strategis",
+        distractors: ["Terisolasi dari kapal dagang luar negeri", "Tidak memiliki wilayah laut dan selat", "Membuat seluruh wilayah menjadi gurun pasir"],
+        explanation: "Letak geografis yang strategis menjadikan Indonesia jalur pelayaran penting dan ramai dikunjungi kapal dagang dunia."
+      },
+      {
+        id: 42,
+        topicId: 8,
+        question: "Pengaruh letak geografis Indonesia terhadap musim di wilayah Nusantara adalah ....",
+        answer: "Dipengaruhi angin muson barat (musim hujan) dan angin muson timur (musim kemarau)",
+        distractors: ["Hanya mengalami musim dingin sepanjang tahun", "Tidak pernah turun hujan sama sekali", "Terjadi gerhana setiap minggu"],
+        explanation: "Angin muson yang berganti arah setiap enam bulan memengaruhi pergantian musim hujan dan kemarau di Indonesia."
+      },
+      {
+        id: 43,
+        topicId: 8,
+        question: "Letak astronomis berdasarkan garis bujur (95° BT – 141° BT) menyebabkan Indonesia memiliki ....",
+        answer: "Tiga daerah waktu (WIB, WITA, dan WIT)",
+        distractors: ["Satu zona waktu yang sama di seluruh pulau", "Lima zona waktu musim panas", "Perbedaan waktu hingga 12 jam antarprovinsi"],
+        explanation: "Rentang bujur Indonesia terbagi menjadi WIB, WITA (selisih +1 jam dari WIB), dan WIT (selisih +2 jam dari WIB)."
+      },
+
+      // --- TOPIK 9: MENJAGA KELESTARIAN BUDAYA INDONESIA (5 Soal) ---
+      {
+        id: 44,
+        topicId: 9,
+        question: "Contoh sikap melestarikan budaya daerah yang dapat dilakukan siswa SD di sekolah adalah ....",
+        answer: "Mempelajari tarian, lagu daerah, dan ikut pentas seni budaya sekolah",
+        distractors: ["Mengejek logat bahasa teman dari daerah lain", "Menganggap budaya daerah sendiri paling hebat dan meremehkan budaya lain", "Enggan mengenal alat musik tradisional"],
+        explanation: "Mengikuti sanggar, pentas seni, dan menghargai keragaman budaya merupakan wujud pelestarian budaya."
+      },
+      {
+        id: 45,
+        topicId: 9,
+        question: "Memakai baju batik atau tenun ikat daerah pada acara resmi maupun hari tertentu merupakan cara ....",
+        answer: "Membiasakan penggunaan produk budaya lokal dalam kehidupan sehari-hari",
+        distractors: ["Menghilangkan ciri khas pakaian adat", "Menjual warisan sejarah ke luar negeri secara ilegal", "Melupakan pakaian tradisional"],
+        explanation: "Mengenakan batik dan kain tradisional membantu menjaga keberlangsungan perajin dan warisan budaya bangsa."
+      },
+      {
+        id: 46,
+        topicId: 9,
+        question: "Mengapa kita perlu menjaga kelestarian budaya Indonesia yang beragam?",
+        answer: "Agar identitas bangsa tetap kuat dan tidak punah tergerus zaman",
+        distractors: ["Agar budaya daerah lain cepat menghilang", "Supaya masyarakat tidak saling rukun", "Karena budaya tidak lagi bermanfaat"],
+        explanation: "Budaya adalah jati diri bangsa yang memperkaya persatuan dan menjadi kebanggaan bersama."
+      },
+      {
+        id: 47,
+        topicId: 9,
+        question: "Cara tepat mempromosikan wisata dan kesenian daerah di era digital bagi pelajar adalah ....",
+        answer: "Membuat konten edukatif yang sopan tentang cerita rakyat, kuliner, atau alat musik daerah",
+        distractors: ["Menyebarkan informasi palsu tentang situs sejarah", "Mencoret-coret dinding candi atau museum", "Menertawakan tradisi adat daerah lain"],
+        explanation: "Media digital dapat dimanfaatkan secara positif untuk memperkenalkan budaya Indonesia secara luas dan santun."
+      },
+      {
+        id: 48,
+        topicId: 9,
+        question: "Sikap yang paling tepat saat melihat pertunjukan budaya dari daerah lain di Indonesia adalah ....",
+        answer: "Menghormati, menyimak dengan baik, dan mengambil nilai positifnya",
+        distractors: ["Membuat keributan saat pertunjukan berlangsung", "Menganggap kesenian daerah lain kuno dan tidak penting", "Merusak properti pertunjukan"],
+        explanation: "Sikap saling menghargai mempererat persatuan dalam bingkai Bhinneka Tunggal Ika."
+      },
+
+      // --- TOPIK 10: MENARA & GEDUNG IKONIK DUNIA (6 Soal + Ilustrasi SVG) ---
+      {
+        id: 49,
+        topicId: 10,
+        visualKey: "eiffel",
+        question: "Perhatikan ilustrasi menara besi ikonik di samping. Bangunan ini bernama Menara Eiffel dan terletak di kota ....",
+        answer: "Paris, Prancis",
+        distractors: ["London, Inggris", "Roma, Italia", "Tokyo, Jepang"],
+        explanation: "Menara Eiffel adalah menara besi terkenal yang menjadi ikon kota Paris, Prancis."
+      },
+      {
+        id: 50,
+        topicId: 10,
+        visualKey: "pisa",
+        question: "Ilustrasi bangunan di samping menunjukkan menara lonceng yang terkenal miring. Bangunan ini adalah Menara Pisa di ....",
+        answer: "Italia",
+        distractors: ["Spanyol", "Belanda", "Mesir"],
+        explanation: "Menara Miring Pisa terletak di kota Pisa, Italia."
+      },
+      {
+        id: 51,
+        topicId: 10,
+        visualKey: "burj",
+        question: "Gedung pencakar langit super tinggi pada ilustrasi di samping bernama Burj Khalifa dan terletak di ....",
+        answer: "Dubai, Uni Emirat Arab",
+        distractors: ["Kuala Lumpur, Malaysia", "New York, Amerika Serikat", "Seoul, Korea Selatan"],
+        explanation: "Burj Khalifa merupakan gedung pencakar langit ikonik yang berada di Dubai, Uni Emirat Arab."
+      },
+      {
+        id: 52,
+        topicId: 10,
+        visualKey: "petronas",
+        question: "Menara kembar pada ilustrasi di samping dihubungkan oleh jembatan langit (skybridge). Bangunan ini adalah Menara Kembar Petronas di ....",
+        answer: "Kuala Lumpur, Malaysia",
+        distractors: ["Bangkok, Thailand", "Singapura", "Manila, Filipina"],
+        explanation: "Menara Kembar Petronas (Petronas Twin Towers) terletak di Kuala Lumpur, Malaysia."
+      },
+      {
+        id: 53,
+        topicId: 10,
+        visualKey: "sydney",
+        question: "Bangunan ikonik berbentuk atap layar putih pada ilustrasi di samping adalah Gedung Opera Sydney (Sydney Opera House) di ....",
+        answer: "Australia",
+        distractors: ["Selandia Baru", "Kanada", "Norwegia"],
+        explanation: "Gedung Opera Sydney terletak di tepi pelabuhan kota Sydney, Australia."
+      },
+      {
+        id: 54,
+        topicId: 10,
+        visualKey: "borobudur",
+        question: "Candi Buddha terbesar di dunia pada ilustrasi di samping adalah Candi Borobudur yang terletak di ....",
+        answer: "Magelang, Jawa Tengah, Indonesia",
+        distractors: ["Gianyar, Bali, Indonesia", "Sleman, Yogyakarta, Indonesia", "Cirebon, Jawa Barat, Indonesia"],
+        explanation: "Candi Borobudur terletak di Kabupaten Magelang, Jawa Tengah, Indonesia."
+      },
+
+      // --- TOPIK 11: GLOBALISASI & DAMPAK DI BIDANG IPTEK (6 Soal) ---
+      {
+        id: 55,
+        topicId: 11,
+        question: "Proses mendunia ketika informasi, barang, jasa, dan budaya saling terhubung dengan cepat lintas negara disebut ....",
+        answer: "Globalisasi",
+        distractors: ["Reboisasi", "Evaporasi", "Erosi"],
+        explanation: "Globalisasi membuat interaksi antarmanusia dan antarnegara berlangsung semakin cepat dan terbuka."
+      },
+      {
+        id: 56,
+        topicId: 11,
+        question: "Dampak positif globalisasi di bidang IPTEK dalam kegiatan belajar siswa adalah ....",
+        answer: "Memudahkan akses sumber belajar digital dan video edukasi secara cepat",
+        distractors: ["Membuat semua buku pelajaran tidak boleh dibaca", "Menghilangkan peran guru di sekolah", "Menghambat komunikasi jarak jauh"],
+        explanation: "IPTEK membantu siswa mencari referensi belajar, simulasi, dan materi edukasi dengan mudah."
+      },
+      {
+        id: 57,
+        topicId: 11,
+        question: "Kemajuan teknologi komunikasi memungkinkan kita bertukar kabar dengan teman di luar negeri dalam hitungan detik. Hal ini menunjukkan ....",
+        answer: "Dampak positif globalisasi di bidang komunikasi dan informasi",
+        distractors: ["Dampak negatif berupa kerusakan lapisan ozon", "Berhentinya perkembangan ilmu pengetahuan", "Hilangnya peta dunia"],
+        explanation: "Teknologi komunikasi modern mempercepat arus informasi dan memudahkan komunikasi lintas wilayah."
+      },
+      {
+        id: 58,
+        topicId: 11,
+        question: "Berikut ini yang merupakan dampak negatif globalisasi di bidang IPTEK adalah ....",
+        answer: "Mudah tersebarnya berita bohong (hoaks) dan kecanduan gawai jika tidak terkendali",
+        distractors: ["Semakin mudahnya mencari bahan bacaan ilmiah", "Tersedianya media pembelajaran interaktif", "Mempercepat layanan informasi publik"],
+        explanation: "Tanpa sikap bijak, teknologi dapat memicu penyebaran hoaks, konten tidak sesuai usia, serta lupa waktu belajar."
+      },
+      {
+        id: 59,
+        topicId: 11,
+        question: "Sikap bijak menghadapi arus globalisasi dan perkembangan IPTEK bagi pelajar SD adalah ....",
+        answer: "Menyaring informasi sebelum mempercayainya dan mengatur waktu penggunaan gawai",
+        distractors: ["Menyebarkan setiap pesan berantai tanpa memeriksa kebenarannya", "Bermain gawai sepanjang malam hingga mengantuk di kelas", "Mengabaikan tugas sekolah demi bermain game terus-menerus"],
+        explanation: "Menyaring informasi (literasi digital) dan menjaga keseimbangan waktu adalah kunci memanfaatkan IPTEK secara sehat."
+      },
+      {
+        id: 60,
+        topicId: 11,
+        question: "Dalam bidang kesehatan dan teknologi, pemanfaatan IPTEK akibat globalisasi membantu ....",
+        answer: "Mempercepat diagnosis medis, peralatan rumah sakit, dan pertukaran ilmu kedokteran",
+        distractors: ["Menambah pencemaran sampah plastik di sungai", "Menghapus jadwal imunisasi anak", "Memperlambat layanan darurat"],
+        explanation: "Kemajuan IPTEK mendukung alat kesehatan modern, rekam medis digital, dan berbagi pengetahuan antarahli."
+      }
+    ];
+
+    /* =========================================================================
+       4. STATE APLIKASI & AUDIO WEB AUDIO API
+       ========================================================================= */
+    const state = {
+      activeQuestions: [],       // Daftar soal pada sesi aktif (60 soal atau per topik)
+      currentIndex: 0,          // Indeks soal aktif
+      answers: {},              // { questionId: { selectedLabel, isCorrect, chosenText, correctText } }
+      score: 0,                 // Total Permata Nanas
+      streak: 0,                // Runtun jawaban benar berturut-turut
+      bestStreak: 0,            // Runtun terbaik
+      selectedTopic: 'ALL',     // 'ALL' atau id topik (1..11)
+      shuffleQuestions: true,   // Acak urutan soal
+      soundEnabled: true,       // Status suara efek
+      audioCtx: null
+    };
+
+    function getRankInfo(score) {
+      if (score >= 700) {
+        return { name: "Panglima Agung Nanas", badge: "🏆 Panglima Agung Kerajaan Nanas" };
+      } else if (score >= 450) {
+        return { name: "Kesatria Mahkota Emas", badge: "👑 Kesatria Mahkota Emas" };
+      } else if (score >= 200) {
+        return { name: "Ksatria Daun Zamrud", badge: "🌿 Ksatria Daun Zamrud" };
+      }
+      return { name: "Pengawal Nanas Muda", badge: "🌱 Pengawal Nanas Muda" };
+    }
+
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!state.audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          state.audioCtx = new AudioContextClass();
+        }
+        if (state.audioCtx.state === "suspended") {
+          state.audioCtx.resume();
+        }
+        const now = state.audioCtx.currentTime;
+        const osc = state.audioCtx.createOscillator();
+        const gain = state.audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(state.audioCtx.destination);
+
+        if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(170, now + 0.22);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+      } catch (err) {
+        // Abaikan jika browser membatasi audio sebelum interaksi
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById("sound-icon").textContent = state.soundEnabled ? "🔊" : "🔇";
+      showToast(state.soundEnabled ? "Suara efek Kerajaan Nanas aktif!" : "Suara efek dimatikan.");
+      if (state.soundEnabled) playTone("click");
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      document.getElementById("toast-message").textContent = msg;
+      banner.classList.remove("hidden");
+    }
+
+    function hideToast() {
+      document.getElementById("toast-banner").classList.add("hidden");
+    }
+
+    /* =========================================================================
+       5. FISHER-YATES SHUFFLE (MENGACAK PILIHAN A, B, C, D & SOAL)
+       ========================================================================= */
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildShuffledQuestion(rawQuestion) {
+      const labels = ["A", "B", "C", "D"];
+      const allOptions = [rawQuestion.answer, ...rawQuestion.distractors];
+      const shuffledTexts = shuffleArray(allOptions);
+
+      const choices = shuffledTexts.map((text, idx) => ({
+        label: labels[idx],
+        text: text,
+        isCorrect: text === rawQuestion.answer
+      }));
+
+      const topicObj = TOPICS.find(t => t.id === rawQuestion.topicId);
+
+      return {
+        ...rawQuestion,
+        topicTitle: topicObj ? `Topik ${topicObj.id}: ${topicObj.title}` : "IPAS Kelas 6",
+        choices: choices
+      };
+    }
+
+    /* =========================================================================
+       6. INISIALISASI LOBBY & NAVIGASI TAMPILAN
+       ========================================================================= */
+    function renderTopicCards() {
+      const grid = document.getElementById("topic-cards-grid");
+      grid.innerHTML = "";
+
+      TOPICS.forEach(topic => {
+        const count = QUESTIONS_BANK.filter(q => q.topicId === topic.id).length;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.onclick = () => startQuiz(topic.id);
+        card.className = "text-left p-4 rounded-2xl bg-amber-50/80 hover:bg-amber-100 border-2 border-amber-200 hover:border-amber-400 transition group flex flex-col justify-between gap-2 shadow-xs";
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xl">${topic.icon}</span>
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white text-amber-900 border border-amber-200">
+                ${count} Soal
+              </span>
+            </div>
+            <div class="font-bold text-sm sm:text-base text-stone-900 group-hover:text-amber-950 leading-snug">
+              ${topic.id}. ${topic.title}
+            </div>
+          </div>
+          <div class="text-xs font-bold text-emerald-700 group-hover:translate-x-0.5 transition-transform">
+            Mulai latihan topik →
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function scrollToTopics() {
+      playTone("click");
+      document.getElementById("topics-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function showLobby() {
+      playTone("click");
+      hideToast();
+      document.getElementById("view-lobby").classList.remove("hidden");
+      document.getElementById("view-quiz").classList.add("hidden");
+      document.getElementById("view-result").classList.add("hidden");
+      updateHUD();
+    }
+
+    /* =========================================================================
+       7. LOGIKA PERMAINAN KUIS (MULAI, MENJAWAB, NAVIGASI, HASIL)
+       ========================================================================= */
+    function startQuiz(topicFilter) {
+      playTone("click");
+      hideToast();
+
+      const shuffleOpt = document.getElementById("opt-shuffle-questions");
+      state.shuffleQuestions = shuffleOpt ? shuffleOpt.checked : true;
+      state.selectedTopic = topicFilter;
+
+      let pool = topicFilter === "ALL"
+        ? QUESTIONS_BANK.slice()
+        : QUESTIONS_BANK.filter(q => q.topicId === topicFilter);
+
+      if (state.shuffleQuestions) {
+        pool = shuffleArray(pool);
+      }
+
+      // Mengacak posisi pilihan A, B, C, D untuk setiap soal
+      state.activeQuestions = pool.map(buildShuffledQuestion);
+      state.currentIndex = 0;
+      state.answers = {};
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+
+      document.getElementById("view-lobby").classList.add("hidden");
+      document.getElementById("view-result").classList.add("hidden");
+      document.getElementById("view-quiz").classList.remove("hidden");
+
+      renderQuestionMap();
+      renderQuestion();
+      updateHUD();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function restartCurrentSession() {
+      startQuiz(state.selectedTopic);
+    }
+
+    function renderQuestion() {
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q) return;
+
+      const total = state.activeQuestions.length;
+      const currentNum = state.currentIndex + 1;
+
+      // Update header progress
+      document.getElementById("quiz-counter").textContent = `Soal ${currentNum} dari ${total}`;
+      document.getElementById("quiz-topic-badge").textContent = q.topicTitle;
+      const pct = Math.round((currentNum / total) * 100);
+      document.getElementById("quiz-progress-bar").style.width = `${pct}%`;
+
+      // Ilustrasi SVG jika soal memiliki visualKey (Topik 10 Landmark Dunia)
+      const visualBox = document.getElementById("question-visual-box");
+      const svgContainer = document.getElementById("question-svg-container");
+      if (q.visualKey && LANDMARK_SVGS[q.visualKey]) {
+        svgContainer.innerHTML = LANDMARK_SVGS[q.visualKey];
+        visualBox.classList.remove("hidden");
+      } else {
+        svgContainer.innerHTML = "";
+        visualBox.classList.add("hidden");
+      }
+
+      // Teks pertanyaan
+      document.getElementById("question-text").textContent = q.question;
+
+      // Render pilihan A, B, C, D
+      const choicesContainer = document.getElementById("choices-container");
+      choicesContainer.innerHTML = "";
+
+      const existingAns = state.answers[q.id];
+
+      q.choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+
+        let styleClasses = "bg-amber-50/70 hover:bg-amber-100/90 border-2 border-amber-200 hover:border-amber-400 text-stone-900";
+        let badgeClasses = "bg-white text-amber-900 border border-amber-300";
+
+        if (existingAns) {
+          btn.disabled = true;
+          if (choice.isCorrect) {
+            styleClasses = "bg-emerald-100 border-2 border-emerald-600 text-emerald-950 font-bold shadow-xs";
+            badgeClasses = "bg-emerald-600 text-white border border-emerald-700";
+          } else if (choice.label === existingAns.selectedLabel && !choice.isCorrect) {
+            styleClasses = "bg-rose-100 border-2 border-rose-600 text-rose-950 font-bold";
+            badgeClasses = "bg-rose-600 text-white border border-rose-700";
+          } else {
+            styleClasses = "bg-stone-100/70 border border-stone-200 text-stone-500 opacity-75";
+            badgeClasses = "bg-stone-200 text-stone-600";
+          }
+        }
+
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-2xl transition flex items-center gap-3.5 ${styleClasses}`;
+        btn.onclick = () => selectAnswer(q.id, choice.label);
+
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-xl font-display font-bold text-sm sm:text-base flex items-center justify-center flex-shrink-0 ${badgeClasses}">
+            ${choice.label}
+          </span>
+          <span class="text-sm sm:text-base leading-snug flex-1">${choice.text}</span>
+          ${existingAns && choice.isCorrect ? '<span class="text-lg">✅</span>' : ''}
+          ${existingAns && choice.label === existingAns.selectedLabel && !choice.isCorrect ? '<span class="text-lg">❌</span>' : ''}
+        `;
+
+        choicesContainer.appendChild(btn);
+      });
+
+      // Tampilkan atau sembunyikan kotak umpan balik
+      renderFeedbackBox(q, existingAns);
+
+      // Atur tombol Sebelumnya & Berikutnya
+      document.getElementById("btn-prev").disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === total - 1;
+      document.getElementById("btn-next").classList.toggle("hidden", isLast);
+
+      updateQuestionMapHighlight();
+      updateQuizStatsSummary();
+    }
+
+    function selectAnswer(questionId, label) {
+      const q = state.activeQuestions.find(item => item.id === questionId);
+      if (!q || state.answers[questionId]) return;
+
+      const chosen = q.choices.find(c => c.label === label);
+      const correct = q.choices.find(c => c.isCorrect);
+      if (!chosen || !correct) return;
+
+      const isCorrect = chosen.isCorrect;
+
+      if (isCorrect) {
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        const bonus = Math.min((state.streak - 1) * 3, 15);
+        state.score += 15 + bonus;
+        playTone("correct");
+      } else {
+        state.streak = 0;
+        playTone("wrong");
+        const card = document.getElementById("question-card");
+        card.classList.remove("animate-shake");
+        void card.offsetWidth;
+        card.classList.add("animate-shake");
+      }
+
+      state.answers[questionId] = {
+        selectedLabel: chosen.label,
+        chosenText: chosen.text,
+        correctLabel: correct.label,
+        correctText: correct.text,
+        isCorrect: isCorrect
+      };
+
+      updateHUD();
+      renderQuestion();
+    }
+
+    function renderFeedbackBox(q, existingAns) {
+      const box = document.getElementById("feedback-box");
+      if (!existingAns) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      box.classList.remove("hidden");
+      const icon = document.getElementById("feedback-icon");
+      const title = document.getElementById("feedback-title");
+      const exp = document.getElementById("feedback-explanation");
+
+      if (existingAns.isCorrect) {
+        box.className = "mt-5 p-4 sm:p-5 rounded-2xl border-2 bg-emerald-50 border-emerald-400 text-emerald-950 animate-pop";
+        icon.textContent = "🎉";
+        title.textContent = `Hebat! Jawabanmu Benar (${existingAns.selectedLabel})`;
+        exp.textContent = q.explanation;
+      } else {
+        box.className = "mt-5 p-4 sm:p-5 rounded-2xl border-2 bg-rose-50 border-rose-400 text-rose-950 animate-pop";
+        icon.textContent = "💡";
+        title.textContent = `Belum Tepat! Jawaban Benar: ${existingAns.correctLabel}. ${existingAns.correctText}`;
+        exp.textContent = q.explanation;
+      }
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        playTone("click");
+        state.currentIndex -= 1;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        playTone("click");
+        state.currentIndex += 1;
+        renderQuestion();
+      }
+    }
+
+    function jumpToQuestion(index) {
+      playTone("click");
+      state.currentIndex = index;
+      renderQuestion();
+    }
+
+    /* =========================================================================
+       8. PETA NOMOR SOAL & HUD
+       ========================================================================= */
+    function renderQuestionMap() {
+      const grid = document.getElementById("question-map-grid");
+      grid.innerHTML = "";
+      document.getElementById("map-count-badge").textContent = `${state.activeQuestions.length} Soal`;
+
+      state.activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = `map-btn-${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpToQuestion(idx);
+        btn.className = "h-9 rounded-xl text-xs font-extrabold transition flex items-center justify-center border";
+        grid.appendChild(btn);
+      });
+
+      updateQuestionMapHighlight();
+    }
+
+    function updateQuestionMapHighlight() {
+      state.activeQuestions.forEach((q, idx) => {
+        const btn = document.getElementById(`map-btn-${idx}`);
+        if (!btn) return;
+
+        const ans = state.answers[q.id];
+        const isCurrent = idx === state.currentIndex;
+
+        let cls = "bg-stone-100 text-stone-700 border-stone-200 hover:bg-amber-100";
+        if (ans) {
+          cls = ans.isCorrect
+            ? "bg-emerald-500 text-white border-emerald-600"
+            : "bg-rose-500 text-white border-rose-600";
+        }
+        if (isCurrent) {
+          cls += " ring-2 ring-amber-500 ring-offset-1 scale-105";
+        }
+
+        btn.className = `h-9 rounded-xl text-xs font-extrabold transition flex items-center justify-center border ${cls}`;
+      });
+    }
+
+    function updateQuizStatsSummary() {
+      const total = state.activeQuestions.length;
+      const answeredList = Object.values(state.answers);
+      const answeredCount = answeredList.length;
+      const correctCount = answeredList.filter(a => a.isCorrect).length;
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      document.getElementById("quiz-answered-summary").textContent = `Terjawab: ${answeredCount}/${total} soal`;
+      document.getElementById("quiz-accuracy-summary").textContent = `Ketepatan: ${accuracy}%`;
+      document.getElementById("hud-progress-mini").textContent = `${answeredCount}/${total} Terjawab`;
+    }
+
+    function updateHUD() {
+      const rank = getRankInfo(state.score);
+      document.getElementById("hud-score").textContent = state.score;
+      document.getElementById("hud-streak").textContent = state.streak;
+      document.getElementById("hud-rank").textContent = rank.name;
+      document.getElementById("hud-rank-mobile").textContent = rank.name;
+    }
+
+    /* =========================================================================
+       9. LAYAR HASIL AKHIR & EVALUASI
+       ========================================================================= */
+    function finishQuiz(auto = false) {
+      playTone("correct");
+      hideToast();
+
+      const total = state.activeQuestions.length;
+      const answeredList = Object.values(state.answers);
+      const correctCount = answeredList.filter(a => a.isCorrect).length;
+      const wrongCount = total - correctCount;
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const rank = getRankInfo(state.score);
+
+      document.getElementById("view-quiz").classList.add("hidden");
+      document.getElementById("view-lobby").classList.add("hidden");
+      document.getElementById("view-result").classList.remove("hidden");
+
+      document.getElementById("result-rank-badge").textContent = rank.badge;
+      document.getElementById("res-score").textContent = state.score;
+      document.getElementById("res-correct").textContent = correctCount;
+      document.getElementById("res-wrong").textContent = wrongCount;
+      document.getElementById("res-percent").textContent = `${percent}%`;
+
+      let msg = "Terus berlatih bersama para penjaga Kerajaan Nanas agar makin mahir IPAS!";
+      if (percent >= 85) {
+        msg = "Luar biasa! Pemahaman IPAS-mu sangat kuat, layak menyandang gelar tertinggi di Kerajaan Nanas!";
+      } else if (percent >= 65) {
+        msg = "Bagus sekali! Sedikit lagi mencapai kesempurnaan, periksa pembahasan soal di bawah ini.";
+      }
+      if (auto) {
+        msg += " (Sesi berakhir otomatis.)";
+      }
+      document.getElementById("result-message").textContent = msg;
+
+      // Render daftar evaluasi tiap soal
+      const reviewList = document.getElementById("result-review-list");
+      reviewList.innerHTML = "";
+
+      state.activeQuestions.forEach((q, idx) => {
+        const ans = state.answers[q.id];
+        const isOk = ans && ans.isCorrect;
+
+        const item = document.createElement("div");
+        item.className = `p-4 rounded-2xl border-2 ${isOk ? "bg-emerald-50/70 border-emerald-200" : "bg-rose-50/70 border-rose-200"}`;
+
+        const userChoiceText = ans
+          ? `${ans.selectedLabel}. ${ans.chosenText}`
+          : "Belum dijawab";
+
+        item.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold text-stone-600">Soal #${idx + 1} • ${q.topicTitle}</span>
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${isOk ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}">
+              ${isOk ? "✓ Benar" : "✕ Perlu Diulang"}
+            </span>
+          </div>
+          <p class="font-bold text-sm sm:text-base text-stone-900 mb-2">${q.question}</p>
+          <div class="text-xs sm:text-sm space-y-1">
+            <div><span class="font-bold">Jawabanmu:</span> ${userChoiceText}</div>
+            <div><span class="font-bold text-emerald-800">Jawaban Benar:</span> <span class="text-emerald-900 font-semibold">${q.answer}</span></div>
+            <p class="text-stone-600 pt-1">${q.explanation}</p>
+          </div>
+        `;
+        reviewList.appendChild(item);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Menjalankan inisialisasi saat halaman dimuat
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        renderTopicCards();
+        updateHUD();
+      } catch (e) {
+        showToast("Terjadi kendala saat memuat permainan. Silakan muat ulang halaman.");
+      }
+    });
+  </script>
+</body>
+</html>
